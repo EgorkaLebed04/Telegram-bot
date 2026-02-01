@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine, text, exc
 from sqlalchemy.orm import sessionmaker
 from random import shuffle
-from Models import create_tables, User, User_Words, Word, drop_tables
+from Models import *
 from word_list import words_list
 
 load_dotenv()
@@ -85,7 +85,7 @@ def get_random_word(user_id):
             SELECT english_word
             FROM words
             WHERE english_word != :right_answer
-            ORder BY RANDOM()
+            ORDER BY RANDOM()
             LIMIT 3
             """), {"right_answer": right_answer}).fetchall()
 
@@ -316,12 +316,12 @@ def delete_word(message):
 
 @bot.message_handler(func=lambda m: True)
 def handle_message(message):
-    text = message.text.strip()
+    text_user = message.text.strip()
     user_id = message.from_user.id
 
     correct = bot.get_state(user_id, message.chat.id)
-    if correct and text not in ["Дальше ▶", "Добавить слово ➕", "Удалить слово ❌"]:
-        if text.lower() == correct.lower():
+    if correct and text_user not in ["Дальше ▶", "Добавить слово ➕", "Удалить слово ❌"]:
+        if text_user.lower() == correct.lower():
             bot.send_message(message.chat.id, "❤️ Верно!")
             bot.delete_state(user_id, message.chat.id)
             next_word(message)
@@ -330,13 +330,13 @@ def handle_message(message):
             bot.send_message(message.chat.id, "❌ Неверно. Попробуй ещё раз.")
         return
 
-    if text in ["Дальше ▶", "Добавить слово ➕", "Удалить слово ❌"]:
+    if text_user in ["Дальше ▶", "Добавить слово ➕", "Удалить слово ❌"]:
         return
 
-    translation = find_translation(text)
+    translation = find_translation(text_user)
     if translation:
         ru, en = translation
-        if text.lower() == ru.lower():
+        if text_user.lower() == ru.lower():
             bot.send_message(message.chat.id, f"🇬🇧 {en}")
         else:
             bot.send_message(message.chat.id, f"🇷🇺 {ru}")
