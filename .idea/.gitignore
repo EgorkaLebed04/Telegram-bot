@@ -1,13 +1,10 @@
-# Файлы, игнорируемые по умолчанию
 /shelf/
 /workspace.xml
-# Environment-dependent path to Maven home directory
 /mavenHomeManager.xml
 venv/
 __pycache__/
 *.pyc
 .DS_Store
-.gigaide/
 /dictionaries/project.xml
 /misc.xml
 *.xml

@@ -1,0 +1,22 @@
+words_list = [
+    {'russian': 'привет', 'english': 'hello'},
+    {'russian': 'до свидания', 'english': 'goodbye'},
+    {'russian': 'спасибо', 'english': 'thank you'},
+    {'russian': 'пожалуйста', 'english': 'please'},
+    {'russian': 'извините', 'english': 'sorry'},
+    {'russian': 'да', 'english': 'yes'},
+    {'russian': 'нет', 'english': 'no'},
+    {'russian': 'книга', 'english': 'book'},
+    {'russian': 'компьютер', 'english': 'computer'},
+    {'russian': 'телефон', 'english': 'phone'},
+    {'russian': 'работа', 'english': 'work'},
+    {'russian': 'время', 'english': 'time'},
+    {'russian': 'деньги', 'english': 'money'},
+    {'russian': 'семья', 'english': 'family'},
+    {'russian': 'друг', 'english': 'friend'},
+    {'russian': 'любовь', 'english': 'love'},
+    {'russian': 'счастье', 'english': 'happiness'},
+    {'russian': 'мир', 'english': 'peace'},
+    {'russian': 'жизнь', 'english': 'life'},
+    {'russian': 'успех', 'english': 'success'}
+]
