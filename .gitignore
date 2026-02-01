@@ -8,5 +8,5 @@ __pycache__/
 /dictionaries/project.xml
 /misc.xml
 *.xml
-/.gigaide/
 /.idea/
+/.gigaide/
